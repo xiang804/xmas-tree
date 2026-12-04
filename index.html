@@ -344,7 +344,7 @@ var META = {
            accent:[255,90,155], cam:[0.02,0.05], boost:1.22, spin:0.06 },
   rose:  { name:'玫瑰', icon:'🌹', caption:'For You', sub:'玫瑰只送你一朵',
            bg:['rgba(50,18,34,1)','rgba(24,8,18,1)','rgba(8,3,8,1)','rgba(2,1,4,1)'], share:'一朵星空粒子做的玫瑰',
-           accent:[255,110,170], cam:[0.35,0.16], boost:1.26 },
+           accent:[255,110,170], cam:[0.14,0.08], boost:1.4, spin:0.05 },
   house: { name:'温馨小屋', icon:'🏠', caption:'Our Home', sub:'想和你有一个温馨的小屋',
            bg:['rgba(46,36,18,1)','rgba(22,17,9,1)','rgba(8,6,3,1)','rgba(2,2,1,1)'], share:'一间星空粒子做的温馨小屋',
            accent:[255,205,120], cam:[0.30,0.10], boost:1.45 },
@@ -588,13 +588,13 @@ function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
     var poly = items[i].s.p;
     for (var e = 0; e < poly.length; e++){
       var q0 = poly[e], q1 = poly[(e + 1) % poly.length];
-      for (var q = 0; q < 2; q++){
-        var tt = (q + 0.5) / 2;
+      for (var q = 0; q < 4; q++){
+        var tt = (q + 0.5) / 4;
         var ex = q0[0] + (q1[0] - q0[0]) * tt + (Math.random() - 0.5) * 0.014;
         var ey = q0[1] + (q1[1] - q0[1]) * tt + (Math.random() - 0.5) * 0.014;
         var ez = (Math.random() * 2 - 1) * thickness * 0.5;
         var colE = mix(colorFn(items[i].s.c, ex, ey, ez), [255,255,255], edgeBoost);
-        a.push({ x: ex, y: ey, z: ez, c: colE, size: 2.3 + Math.random() * 1.9 });
+        a.push({ x: ex, y: ey, z: ez, c: colE, size: 3.0 + Math.random() * 2.4 });
       }
     }
   }
@@ -612,7 +612,7 @@ function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
       var z = (Math.random() * 2 - 1) * t;
       var col = colorFn(it.s.c, x, y, z);
       if (Math.random() < 0.045) col = mix(col, [255,255,255], 0.5);
-      a.push({ x: x, y: y, z: z, c: col, size: 2.0 + Math.random() * 1.9 + (Math.random() < 0.05 ? 2 : 0) });
+      a.push({ x: x, y: y, z: z, c: col, size: 2.9 + Math.random() * 2.4 + (Math.random() < 0.05 ? 2 : 0) });
     }
   }
   return a;
@@ -630,8 +630,8 @@ function roseColor(c, x, y, z){
   if (r > 170) return mix([240,62,120], [255,132,178], Math.random());
   return mix([255,104,158], [255,186,214], Math.random());
 }
-function shapeMaple(){ return buildEmojiShape(POLY.maple, 3000, 0.17, mapleColor, 0.16); }
-function shapeRose(){ return buildEmojiShape(POLY.rose, 3900, 0.20, roseColor, 0.18); }
+function shapeMaple(){ return buildEmojiShape(POLY.maple, 5200, 0.17, mapleColor, 0.26); }
+function shapeRose(){ return buildEmojiShape(POLY.rose, 5800, 0.20, roseColor, 0.24); }
 
 var BUILDERS = { tree: shapeTree, heart: shapeHeart, rose: shapeRose, house: shapeHouse, maple: shapeMaple };
 
