@@ -214,7 +214,7 @@
 <section class="sheet" id="musicSheet" role="dialog" aria-label="背景音乐">
   <div class="grab"></div>
   <h2>背景音乐 🎵</h2>
-  <p class="desc" id="musicDesc">《写不完的温柔》邓紫棋 ·《你从未离去》DJ ·《Take Me Hand》DJ ·《樱花草》 ·《浪人琵琶》DJ</p>
+  <p class="desc" id="musicDesc">默认播放《浪人琵琶》DJ · 还有《写不完的温柔》邓紫棋 ·《你从未离去》DJ ·《Take Me Hand》DJ ·《樱花草》</p>
   <div id="trackList"></div>
   <p class="tip" id="musicTip">点歌名 → 底部弹出<b>官方播放器</b>播放（版权合规、免登录）。进入网页会自动尝试播放第一首；浏览器限制自动播放时，点播放器上的 <b>▶</b> 即可。关掉面板也能继续听。</p>
   <button class="close" id="btnMusicClose">收起</button>
@@ -344,7 +344,7 @@ var META = {
            accent:[255,90,155], cam:[0.02,0.05], boost:1.22, spin:0.06 },
   rose:  { name:'玫瑰', icon:'🌹', caption:'For You', sub:'玫瑰只送你一朵',
            bg:['rgba(50,18,34,1)','rgba(24,8,18,1)','rgba(8,3,8,1)','rgba(2,1,4,1)'], share:'一朵星空粒子做的玫瑰',
-           accent:[255,110,170], cam:[0.14,0.08], boost:1.4, spin:0.05 },
+           accent:[255,110,170], cam:[0.30,0.34], boost:1.18, spin:0.06 },
   house: { name:'温馨小屋', icon:'🏠', caption:'Our Home', sub:'想和你有一个温馨的小屋',
            bg:['rgba(46,36,18,1)','rgba(22,17,9,1)','rgba(8,6,3,1)','rgba(2,2,1,1)'], share:'一间星空粒子做的温馨小屋',
            accent:[255,205,120], cam:[0.30,0.10], boost:1.45 },
@@ -420,6 +420,25 @@ function shapeTree(){
     var col2 = Math.random() < 0.5 ? C.tree.b1 : (Math.random() < 0.6 ? C.tree.b2 : C.tree.b3);
     addPts(a, Math.cos(ang2) * rr2, 0.05 - Math.random() * 0.5, Math.sin(ang2) * rr2, col2, 2.2 + Math.random() * 1.8);
   }
+  // 彩球 / 小星星挂饰
+  var ORN = [[255, 86, 96], [255, 206, 120], [120, 200, 255], [255, 255, 255],
+             [255, 160, 210], [190, 255, 170], [255, 150, 70]];
+  for (var o = 0; o < 52; o++){
+    var ot = Math.pow(Math.random(), 0.82) * 0.92;
+    var oa = Math.random() * Math.PI * 2;
+    var orr = TR * Math.pow(1 - ot, 1.02) * (0.90 + Math.random() * 0.12);
+    var ox = Math.cos(oa) * orr, oy = ot * TH + 0.06, oz = Math.sin(oa) * orr;
+    var ocol = ORN[(Math.random() * ORN.length) | 0];
+    var on = 9 + Math.round(Math.random() * 7);
+    for (var ok = 0; ok < on; ok++){
+      var oa2 = Math.random() * Math.PI * 2, op = Math.acos(2 * Math.random() - 1);
+      var orad = 0.028 + Math.random() * 0.030;
+      addPts(a, ox + Math.sin(op) * Math.cos(oa2) * orad,
+               oy + Math.cos(op) * orad * 1.25,
+               oz + Math.sin(op) * Math.sin(oa2) * orad,
+               ocol, 4.2 + Math.random() * 3.4);
+    }
+  }
   // 树顶星（暖白）
   for (var s = 0; s < 130; s++){
     var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
@@ -434,7 +453,7 @@ function shapeTree(){
 /* —— 爱心：粉 —— */
 function shapeHeart(){
   var a = [];
-  var n = 4200, tries = 0;
+  var n = 6000, tries = 0;
   while (a.length < n && tries < 220000){
     tries++;
     var x = Math.random() * 2.5 - 1.25;
@@ -467,24 +486,24 @@ function shapeHouse(){
   function add(x, y, z, c, sz){ addPts(a, x, y, z, c, sz); }
 
   // 前墙
-  for (var x = -wd/2; x <= wd/2; x += 0.042)
-    for (var y = 0.02; y <= ht; y += 0.042)
+  for (var x = -wd/2; x <= wd/2; x += 0.036)
+    for (var y = 0.02; y <= ht; y += 0.036)
       add(x + rnd(-0.012, 0.012), y + rnd(-0.012, 0.012), dp/2, wallF, 2.5 + Math.random() * 2.0);
   // 后墙
-  for (var x2 = -wd/2; x2 <= wd/2; x2 += 0.046)
-    for (var y2 = 0.02; y2 <= ht; y2 += 0.046)
+  for (var x2 = -wd/2; x2 <= wd/2; x2 += 0.040)
+    for (var y2 = 0.02; y2 <= ht; y2 += 0.040)
       add(x2 + rnd(-0.012, 0.012), y2 + rnd(-0.012, 0.012), -dp/2, wallB, 2.3 + Math.random() * 1.8);
   // 左右墙
-  for (var z3 = -dp/2; z3 <= dp/2; z3 += 0.046){
-    for (var y3 = 0.02; y3 <= ht; y3 += 0.046){
+  for (var z3 = -dp/2; z3 <= dp/2; z3 += 0.040){
+    for (var y3 = 0.02; y3 <= ht; y3 += 0.040){
       add(-wd/2 + rnd(-0.01, 0.01), y3 + rnd(-0.012, 0.012), z3, wallS, 2.3 + Math.random() * 1.8);
       add(wd/2 + rnd(-0.01, 0.01), y3 + rnd(-0.012, 0.012), z3, wallS, 2.3 + Math.random() * 1.8);
     }
   }
   // 两坡屋顶
-  for (var zr = -dp/2; zr <= dp/2; zr += 0.038){
+  for (var zr = -dp/2; zr <= dp/2; zr += 0.033){
     var yr = ht + roofH * (1 - Math.abs(zr) / (dp/2));
-    for (var xr = -wd/2 - 0.06; xr <= wd/2 + 0.06; xr += 0.038){
+    for (var xr = -wd/2 - 0.06; xr <= wd/2 + 0.06; xr += 0.033){
       var colR = Math.abs(zr) < 0.10 ? roofC : (Math.random() < 0.5 ? roofC : roofD);
       add(xr + rnd(-0.01, 0.01), yr + rnd(-0.012, 0.012), zr, colR, 2.5 + Math.random() * 2.0);
     }
@@ -499,8 +518,8 @@ function shapeHouse(){
   // 窗户
   function win(wx, wy, sx, sy){
     var wz = dp/2 + 0.014;
-    for (var u = -sx/2; u <= sx/2; u += 0.016)
-      for (var v = -sy/2; v <= sy/2; v += 0.016)
+    for (var u = -sx/2; u <= sx/2; u += 0.014)
+      for (var v = -sy/2; v <= sy/2; v += 0.014)
         add(wx + u + rnd(-0.005, 0.005), wy + v + rnd(-0.005, 0.005), wz, winC, 2.4 + Math.random() * 1.4);
     for (var f = 0; f <= 1; f += 0.05){
       add(wx - sx/2 + f * sx, wy - sy/2, wz, frame, 2);
@@ -514,8 +533,8 @@ function shapeHouse(){
   win(-0.38, 0.54, 0.34, 0.30);
   win(0.38, 0.54, 0.34, 0.30);
   // 门
-  for (var dx = -0.14; dx <= 0.14; dx += 0.020)
-    for (var dy = 0.02; dy <= 0.44; dy += 0.020)
+  for (var dx = -0.14; dx <= 0.14; dx += 0.017)
+    for (var dy = 0.02; dy <= 0.44; dy += 0.017)
       add(dx + rnd(-0.006, 0.006), dy + rnd(-0.006, 0.006), dp/2 + 0.014, doorC, 2.1 + Math.random() * 1.2);
   // 烟囱
   for (var cx2 = 0.44; cx2 <= 0.70; cx2 += 0.032)
@@ -571,7 +590,7 @@ function pointInPoly(x, y, poly){
   }
   return c;
 }
-function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
+function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost, dome){
   var a = [], items = [], sum = 0, i, k;
   for (i = 0; i < shapes.length; i++){
     var pp = shapes[i].p, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -583,6 +602,22 @@ function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
     items.push({ s: shapes[i], x0: x0, y0: y0, w: x1 - x0, h: y1 - y0, area: ar });
     sum += ar;
   }
+  dome = dome || 0;
+  var gx0 = 1e9, gy0 = 1e9, gx1 = -1e9, gy1 = -1e9;
+  for (i = 0; i < items.length; i++){
+    if (items[i].x0 < gx0) gx0 = items[i].x0;
+    if (items[i].y0 < gy0) gy0 = items[i].y0;
+    if (items[i].x0 + items[i].w > gx1) gx1 = items[i].x0 + items[i].w;
+    if (items[i].y0 + items[i].h > gy1) gy1 = items[i].y0 + items[i].h;
+  }
+  var gcx = (gx0 + gx1) / 2, gcy = (gy0 + gy1) / 2;
+  var gR = Math.max(0.001, Math.hypot((gx1 - gx0) / 2, (gy1 - gy0) / 2));
+  var domeZ = function(x, y){
+    if (!dome) return 0;
+    var rr = Math.min(1, Math.hypot(x - gcx, y - gcy) / gR);
+    return dome * (1 - rr * rr);
+  };
+
   // 先勾轮廓
   for (i = 0; i < items.length; i++){
     var poly = items[i].s.p;
@@ -592,7 +627,7 @@ function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
         var tt = (q + 0.5) / 4;
         var ex = q0[0] + (q1[0] - q0[0]) * tt + (Math.random() - 0.5) * 0.014;
         var ey = q0[1] + (q1[1] - q0[1]) * tt + (Math.random() - 0.5) * 0.014;
-        var ez = (Math.random() * 2 - 1) * thickness * 0.5;
+        var ez = (Math.random() * 2 - 1) * thickness * 0.45 + domeZ(ex, ey);
         var colE = mix(colorFn(items[i].s.c, ex, ey, ez), [255,255,255], edgeBoost);
         a.push({ x: ex, y: ey, z: ez, c: colE, size: 3.0 + Math.random() * 2.4 });
       }
@@ -609,7 +644,7 @@ function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
       if (!pointInPoly(x, y, it.s.p)) continue;
       n--;
       var t = thickness * (0.55 + Math.random() * 0.45);
-      var z = (Math.random() * 2 - 1) * t;
+      var z = (Math.random() * 2 - 1) * t + domeZ(x, y) * 0.75;
       var col = colorFn(it.s.c, x, y, z);
       if (Math.random() < 0.045) col = mix(col, [255,255,255], 0.5);
       a.push({ x: x, y: y, z: z, c: col, size: 2.9 + Math.random() * 2.4 + (Math.random() < 0.05 ? 2 : 0) });
@@ -627,11 +662,16 @@ function mapleColor(c, x, y, z){
 function roseColor(c, x, y, z){
   var r = c[0], g = c[1];
   if (g > 60 && g > r * 0.8) return mix([52,196,98], [130,248,160], Math.random());
-  if (r > 170) return mix([240,62,120], [255,132,178], Math.random());
-  return mix([255,104,158], [255,186,214], Math.random());
+  var t = clamp(Math.hypot(x, y) / 1.0, 0, 1);
+  if (r > 170) return mix(mix3([255,150,190], [255,90,150], [220,40,110], t), [255,205,228], Math.random() * 0.35);
+  return mix([255,120,170], [255,190,220], Math.random() * 0.6);
 }
-function shapeMaple(){ return buildEmojiShape(POLY.maple, 5200, 0.17, mapleColor, 0.26); }
-function shapeRose(){ return buildEmojiShape(POLY.rose, 5800, 0.20, roseColor, 0.24); }
+function shapeMaple(){ return buildEmojiShape(POLY.maple, 6400, 0.17, mapleColor, 0.26, 0.10); }
+function shapeRose(){
+  var a = buildEmojiShape(POLY.rose, 6200, 0.12, roseColor, 0.30, 0.42);
+  for (var i = 0; i < a.length; i++) a[i].size *= 0.7;
+  return a;
+}
 
 var BUILDERS = { tree: shapeTree, heart: shapeHeart, rose: shapeRose, house: shapeHouse, maple: shapeMaple };
 
@@ -1126,6 +1166,8 @@ window.addEventListener('keydown', function(e){
  *  音乐
  * ========================================================== */
 var TRACKS = [
+  { name:'浪人琵琶 (DJ版)', artist:'DJ铁柱 · 网易云官方播放器',
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3460551451' },
   { name:'写不完的温柔', artist:'邓紫棋 · 哔哩哔哩官方播放器',
     kind:'bili', embed:'https://player.bilibili.com/player.html?bvid=BV1YpduB9EiF&autoplay=1&danmaku=0&high_quality=1' },
   { name:'你从未离去 (DJ律动版)', artist:'于佰万 · 网易云官方播放器',
@@ -1133,9 +1175,7 @@ var TRACKS = [
   { name:'Take Me Hand (DJ版)', artist:'DAISHI DANCE · 网易云官方播放器',
     embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=2071452224' },
   { name:'樱花草 (DJ版)', artist:'陈与默 · 网易云官方播放器',
-    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3402363201' },
-  { name:'浪人琵琶 (DJ版)', artist:'DJ铁柱 · 网易云官方播放器',
-    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3460551451' }
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3402363201' }
 ];
 var curTrack = -1, npStarted = false, autoTried = false;
 
