@@ -9,7 +9,7 @@
 <meta property="og:title" content="恶認制作 · 3D 粒子礼物">
 <meta property="og:description" content="星空粒子做的圣诞树 / 爱心 / 玫瑰 / 小屋 / 枫叶，送你。">
 <meta property="og:site_name" content="恶認制作">
-<link rel="canonical" href="https://xn--5buw05g.cn/">
+<link rel="canonical" href="https://xiang804.github.io/xmas-tree/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -33,9 +33,9 @@
   .wmark{position:fixed;left:50%;top:45%;z-index:2;pointer-events:none;
     transform:translate(-50%,-50%) rotate(-17deg);
     font-size:clamp(44px,12vw,104px);font-weight:500;letter-spacing:.12em;white-space:nowrap;
-    color:rgba(255,255,255,.028)}
+    color:rgba(255,255,255,.013)}
   .wmark2{position:fixed;right:12px;bottom:calc(78px + var(--safe-b));z-index:6;pointer-events:none;
-    font-size:10px;letter-spacing:.24em;color:rgba(200,220,255,.26)}
+    font-size:10px;letter-spacing:.24em;color:rgba(200,220,255,.15)}
   .top{position:fixed;top:calc(8px + var(--safe-t));left:0;right:0;z-index:8;
     display:flex;align-items:center;justify-content:space-between;padding:0 14px;pointer-events:none}
   .author{font-size:12px;letter-spacing:.16em;color:#b9cbe8;opacity:.9;white-space:nowrap}
@@ -101,6 +101,8 @@
 
   body.player-open .title{bottom:calc(178px + var(--safe-b))}
   body.player-open .wmark2{bottom:calc(160px + var(--safe-b))}
+  body.player-big .title{bottom:calc(250px + var(--safe-b))}
+  body.player-big .wmark2{bottom:calc(230px + var(--safe-b))}
   /* ---------- 迷你播放器 ---------- */
   .miniplayer{position:fixed;left:10px;right:10px;bottom:calc(76px + var(--safe-b));z-index:26;display:none;
     height:76px;border-radius:14px;overflow:hidden;border:1px solid rgba(140,190,255,.32);
@@ -212,13 +214,9 @@
 <section class="sheet" id="musicSheet" role="dialog" aria-label="背景音乐">
   <div class="grab"></div>
   <h2>背景音乐 🎵</h2>
-  <p class="desc" id="musicDesc">《写不完的温柔》《你从未离去》《Take Me Hand》《樱花草》《浪人琵琶》· DJ 版</p>
+  <p class="desc" id="musicDesc">《写不完的温柔》邓紫棋 ·《你从未离去》DJ ·《Take Me Hand》DJ ·《樱花草》 ·《浪人琵琶》DJ</p>
   <div id="trackList"></div>
-  <div class="row2">
-    <button class="btn" id="btnLocalMusic">📁 选本地音乐</button>
-    <button class="btn" id="btnSynth">🔔 内置铃声</button>
-  </div>
-  <p class="tip" id="musicTip">歌曲通过<b>网易云官方外链播放器</b>加载（版权合规、免登录）。点歌名会在底部弹出官方播放器，点播放器上的 <b>▶</b> 开始；关掉面板也能继续听。也可以「选本地音乐」直接播放你手机里的 mp3。</p>
+  <p class="tip" id="musicTip">点歌名 → 底部弹出<b>官方播放器</b>播放（版权合规、免登录）。进入网页会自动尝试播放第一首；浏览器限制自动播放时，点播放器上的 <b>▶</b> 即可。关掉面板也能继续听。</p>
   <button class="close" id="btnMusicClose">收起</button>
 </section>
 
@@ -226,11 +224,7 @@
 <section class="sheet" id="shareSheet" role="dialog" aria-label="分享">
   <div class="grab"></div>
   <h2>把这份礼物送出去 🎁</h2>
-  <p class="desc">输入 TA 的名字，生成专属链接，发到抖音 / 快手 / 微信 / QQ。</p>
-  <div class="warn" id="siteWarn">⚠️ 分享域名还没开通时，链接是打不开的。先按 README 把「恶認.cn」解析到网页，再发。</div>
-  <label class="field"><span>TA 的名字</span>
-    <input id="nameInput" maxlength="12" autocomplete="off" placeholder="例如：小美 / 张俊敏">
-  </label>
+  <p class="desc">短链接已生成，发给对方（抖音 / 快手 / 微信 / QQ），让对方复制到浏览器打开。</p>
   <div class="linkbox">
     <input id="linkOut" readonly>
     <button id="btnCopyLink">复制链接</button>
@@ -243,7 +237,7 @@
     <button class="btn wx" id="btnWx">💚 微信好友</button>
     <button class="btn qq" id="btnQq">🐧 QQ 好友</button>
   </div>
-  <p class="tip">文案里带 <b>恶認.cn</b> 口令和短链。私信里链接点不开时，让对方<b>复制链接到浏览器打开</b>。当前页面：<b id="curShapeName">圣诞树</b></p>
+  <p class="tip">私信里的链接点不开时，让对方<b>复制到手机浏览器</b>打开即可。备用长链接：<b>xiang804.github.io/xmas-tree</b></p>
   <button class="close" id="btnShareClose">收起</button>
 </section>
 
@@ -252,8 +246,6 @@
   <button id="npClose" aria-label="停止音乐">✕</button>
 </div>
 <div class="toast" id="toast"></div>
-<audio id="player" preload="none"></audio>
-<input type="file" id="fileMusic" accept="audio/*" multiple style="display:none">
 
 <script>
 (function(){
@@ -262,12 +254,9 @@
 /* ============================================================
  *  配置区
  * ========================================================== */
-var SITE = {
-  url: 'https://xn--5buw05g.cn',      // 恶認.cn 的 punycode（域名开通后把 useDomain 改为 true）
-  display: '恶認.cn',
-  author: '恶認',
-  fallback: 'https://xiang804.github.io/xmas-tree/',   // 域名没开通前的临时公网地址
-  useDomain: false                    // 域名买好并解析后改成 true
+var SHARE = {
+  short: 'https://clck.ru/3XSGLs',                    // 短链接（打不开时用长链接）
+  page: 'https://xiang804.github.io/xmas-tree/'       // 长链接
 };
 
 /* ============================================================
@@ -299,7 +288,7 @@ var autoSpin = 0.13, spinBrake = 1;
 var zoom = 1, zoomTarget = 1;
 var lastInteract = 0;
 var introStart = 0, now = 0;
-var quality = 1;
+var quality = 1, fpsAcc = 0, fpsCnt = 0, fpsNow = 60;
 var cur = 'tree';
 
 var cosY = 1, sinY = 0, cosP = 1, sinP = 0;
@@ -445,7 +434,7 @@ function shapeTree(){
 /* —— 爱心：粉 —— */
 function shapeHeart(){
   var a = [];
-  var n = 2600, tries = 0;
+  var n = 4200, tries = 0;
   while (a.length < n && tries < 220000){
     tries++;
     var x = Math.random() * 2.5 - 1.25;
@@ -467,91 +456,6 @@ function shapeHeart(){
   return a;
 }
 
-/* —— 玫瑰：花瓣粉 + 叶/枝绿 —— */
-function shapeRose(){
-  var a = [];
-  var Pt = C.rose;
-
-  /* 花枝 */
-  for (var i = 0; i < 420; i++){
-    var u = Math.random();
-    var y = -1.45 + u * 1.72;
-    var bx = 0.10 * Math.sin(u * 2.8);
-    var bz = 0.07 * Math.cos(u * 2.2);
-    var ang = Math.random() * Math.PI * 2;
-    var rr = 0.07 + Math.random() * 0.045;
-    addPts(a, bx + Math.cos(ang) * rr, y, bz + Math.sin(ang) * rr,
-      mix(Pt.stem, Pt.l1, Math.random()), 2.0 + Math.random() * 1.6);
-  }
-
-  /* 叶子 */
-  function leaf(angle, y0, len, lift){
-    var ca = Math.cos(angle), sa = Math.sin(angle);
-    for (var k = 0; k < 400; k++){
-      var u = Math.random();
-      var v = Math.random() * 2 - 1;
-      var w = Math.sin(Math.PI * clamp(u, 0.01, 0.99));
-      var along = u * len;
-      var side = v * w * len * 0.46;
-      var x = ca * along - sa * side;
-      var z = sa * along + ca * side;
-      var yy = y0 + u * len * lift + Math.abs(v) * 0.05 * w + (Math.random() - 0.5) * 0.02;
-      var col = mix(Pt.l1, Pt.l2, 0.3 + Math.random() * 0.7);
-      if (Math.abs(v) < 0.08 && u < 0.85) col = Pt.l2;   // 叶脉
-      addPts(a, x, yy, z, col, 1.9 + Math.random() * 1.7);
-    }
-  }
-  leaf(2.45, -1.06, 0.66, 0.42);
-  leaf(-0.75, -0.52, 0.56, 0.52);
-  leaf(1.5, -1.28, 0.38, 0.30);
-
-  /* 花萼（绿色） */
-  for (var sp = 0; sp < 190; sp++){
-    var sa2 = Math.random() * Math.PI * 2;
-    var sr = 0.24 + Math.random() * 0.20;
-    addPts(a, Math.cos(sa2) * sr, 0.20 + Math.random() * 0.22, Math.sin(sa2) * sr,
-      Math.random() < 0.5 ? Pt.l1 : Pt.l2, 1.9 + Math.random() * 1.5);
-  }
-
-  /* 花瓣：由外向内 5 层，每层若干花瓣 */
-  var NLAY = 6;
-  for (var L = 0; L < NLAY; L++){
-    var t = L / (NLAY - 1);            // 0 外 → 1 内
-    var cnt = 6;
-    var baseR = 0.08 + 0.18 * (1 - t);
-    var lenP = 0.26 + 0.30 * (1 - t);
-    var yBase = 0.30 + 0.44 * t;
-    var rise = 0.10 + 0.26 * t;
-    var curl = 0.26 * (1 - t) * (1 - t);
-    var halfA = 0.56 - 0.10 * t;
-    var colA = mix(Pt.p3, Pt.p1, Math.pow(t, 0.8));
-    for (var pn = 0; pn < cnt; pn++){
-      var phi = pn / cnt * Math.PI * 2 + L * 0.62;
-      var npt = 86;
-      for (var q = 0; q < npt; q++){
-        var u2 = Math.random();
-        var v2 = Math.random() * 2 - 1;
-        var r2 = baseR + u2 * lenP;
-        var ang2 = phi + v2 * halfA * Math.pow(Math.sin(Math.PI * clamp(u2, 0.02, 0.98)), 0.75);
-        var y2 = yBase + u2 * rise - u2 * u2 * curl + Math.abs(v2) * 0.025;
-        var col2 = mix(colA, Pt.p4, Math.random() * 0.35);
-        if (u2 > 0.9) col2 = mix(col2, Pt.p4, 0.5);   // 花瓣边缘更亮
-        addPts(a, Math.cos(ang2) * r2, y2, Math.sin(ang2) * r2, col2, 2.0 + Math.random() * 2.0);
-      }
-    }
-  }
-
-  /* 花心小螺旋 */
-  for (var c2 = 0; c2 < 160; c2++){
-    var uc = c2 / 160;
-    var thc = uc * Math.PI * 2 * 3.2;
-    var rc = 0.05 + 0.10 * (1 - uc);
-    addPts(a, Math.cos(thc) * rc, 0.92 + uc * 0.10, Math.sin(thc) * rc,
-      mix(Pt.p1, Pt.p2, Math.random()), 2.2 + Math.random() * 1.8);
-  }
-  return a;
-}
-
 /* —— 温馨小屋：墙淡黄 / 屋顶棕 / 窗白 —— */
 function shapeHouse(){
   var a = [];
@@ -563,24 +467,24 @@ function shapeHouse(){
   function add(x, y, z, c, sz){ addPts(a, x, y, z, c, sz); }
 
   // 前墙
-  for (var x = -wd/2; x <= wd/2; x += 0.05)
-    for (var y = 0.02; y <= ht; y += 0.05)
+  for (var x = -wd/2; x <= wd/2; x += 0.042)
+    for (var y = 0.02; y <= ht; y += 0.042)
       add(x + rnd(-0.012, 0.012), y + rnd(-0.012, 0.012), dp/2, wallF, 2.5 + Math.random() * 2.0);
   // 后墙
-  for (var x2 = -wd/2; x2 <= wd/2; x2 += 0.055)
-    for (var y2 = 0.02; y2 <= ht; y2 += 0.055)
+  for (var x2 = -wd/2; x2 <= wd/2; x2 += 0.046)
+    for (var y2 = 0.02; y2 <= ht; y2 += 0.046)
       add(x2 + rnd(-0.012, 0.012), y2 + rnd(-0.012, 0.012), -dp/2, wallB, 2.3 + Math.random() * 1.8);
   // 左右墙
-  for (var z3 = -dp/2; z3 <= dp/2; z3 += 0.055){
-    for (var y3 = 0.02; y3 <= ht; y3 += 0.055){
+  for (var z3 = -dp/2; z3 <= dp/2; z3 += 0.046){
+    for (var y3 = 0.02; y3 <= ht; y3 += 0.046){
       add(-wd/2 + rnd(-0.01, 0.01), y3 + rnd(-0.012, 0.012), z3, wallS, 2.3 + Math.random() * 1.8);
       add(wd/2 + rnd(-0.01, 0.01), y3 + rnd(-0.012, 0.012), z3, wallS, 2.3 + Math.random() * 1.8);
     }
   }
   // 两坡屋顶
-  for (var zr = -dp/2; zr <= dp/2; zr += 0.045){
+  for (var zr = -dp/2; zr <= dp/2; zr += 0.038){
     var yr = ht + roofH * (1 - Math.abs(zr) / (dp/2));
-    for (var xr = -wd/2 - 0.06; xr <= wd/2 + 0.06; xr += 0.045){
+    for (var xr = -wd/2 - 0.06; xr <= wd/2 + 0.06; xr += 0.038){
       var colR = Math.abs(zr) < 0.10 ? roofC : (Math.random() < 0.5 ? roofC : roofD);
       add(xr + rnd(-0.01, 0.01), yr + rnd(-0.012, 0.012), zr, colR, 2.5 + Math.random() * 2.0);
     }
@@ -595,8 +499,8 @@ function shapeHouse(){
   // 窗户
   function win(wx, wy, sx, sy){
     var wz = dp/2 + 0.014;
-    for (var u = -sx/2; u <= sx/2; u += 0.019)
-      for (var v = -sy/2; v <= sy/2; v += 0.019)
+    for (var u = -sx/2; u <= sx/2; u += 0.016)
+      for (var v = -sy/2; v <= sy/2; v += 0.016)
         add(wx + u + rnd(-0.005, 0.005), wy + v + rnd(-0.005, 0.005), wz, winC, 2.4 + Math.random() * 1.4);
     for (var f = 0; f <= 1; f += 0.05){
       add(wx - sx/2 + f * sx, wy - sy/2, wz, frame, 2);
@@ -610,8 +514,8 @@ function shapeHouse(){
   win(-0.38, 0.54, 0.34, 0.30);
   win(0.38, 0.54, 0.34, 0.30);
   // 门
-  for (var dx = -0.14; dx <= 0.14; dx += 0.024)
-    for (var dy = 0.02; dy <= 0.44; dy += 0.024)
+  for (var dx = -0.14; dx <= 0.14; dx += 0.020)
+    for (var dy = 0.02; dy <= 0.44; dy += 0.020)
       add(dx + rnd(-0.006, 0.006), dy + rnd(-0.006, 0.006), dp/2 + 0.014, doorC, 2.1 + Math.random() * 1.2);
   // 烟囱
   for (var cx2 = 0.44; cx2 <= 0.70; cx2 += 0.032)
@@ -647,31 +551,87 @@ function shapeHouse(){
   return a;
 }
 
-/* —— 枫叶：红黄 —— */
-function shapeMaple(){
-  var a = [];
-  for (var i = 0; i < 2500; i++){
-    var t = Math.random() * Math.PI * 2;
-    var lobe = Math.abs(Math.cos(2.5 * (t - Math.PI / 2)));
-    var rr = (0.26 + 0.74 * Math.pow(lobe, 2.6)) * (1 + 0.06 * Math.sin(t * 15 + 1.3) + 0.03 * Math.sin(t * 27));
-    var rad = Math.pow(Math.random(), 0.55) * rr;
-    var x = Math.cos(t) * rad, y = Math.sin(t) * rad;
-    var edge = Math.min(1, rad / Math.max(0.001, rr));
-    var depth = 0.15 * Math.sqrt(Math.max(0, 1 - edge * edge));
-    var z = (Math.random() * 2 - 1) * depth;
-    var col = mix3(C.maple.yellow2, C.maple.orange2, C.maple.red, edge);
-    if (Math.random() < 0.05) col = C.maple.yellow;
-    addPts(a, x, y, z, col, 2 + Math.random() * 2.2 + (Math.random() < 0.05 ? 2 : 0));
+  var POLY = {
+    maple: [
+      { c:[221,46,68], p:[[1,-0.162],[0.96,-0.137],[0.911,-0.129],[0.861,-0.122],[0.827,-0.096],[0.85,-0.051],[0.877,-0.009],[0.905,0.033],[0.931,0.076],[0.956,0.119],[0.976,0.165],[0.965,0.209],[0.916,0.21],[0.867,0.2],[0.818,0.187],[0.77,0.174],[0.722,0.161],[0.676,0.165],[0.674,0.215],[0.677,0.265],[0.678,0.315],[0.673,0.364],[0.633,0.361],[0.595,0.33],[0.557,0.297],[0.52,0.263],[0.482,0.229],[0.444,0.197],[0.406,0.165],[0.363,0.138],[0.332,0.159],[0.332,0.209],[0.337,0.259],[0.343,0.308],[0.351,0.358],[0.358,0.408],[0.366,0.457],[0.374,0.507],[0.382,0.556],[0.39,0.606],[0.397,0.655],[0.402,0.705],[0.375,0.729],[0.328,0.713],[0.281,0.694],[0.235,0.674],[0.188,0.66],[0.161,0.702],[0.139,0.747],[0.118,0.792],[0.097,0.838],[0.076,0.883],[0.053,0.928],[0.028,0.971],[-0.008,0.996],[-0.037,0.956],[-0.061,0.912],[-0.083,0.867],[-0.105,0.821],[-0.126,0.776],[-0.147,0.731],[-0.169,0.686],[-0.205,0.663],[-0.252,0.681],[-0.298,0.701],[-0.344,0.719],[-0.393,0.732],[-0.4,0.687],[-0.394,0.638],[-0.387,0.588],[-0.379,0.538],[-0.371,0.489],[-0.363,0.44],[-0.355,0.39],[-0.348,0.341],[-0.341,0.29],[-0.335,0.241],[-0.331,0.191],[-0.335,0.141],[-0.379,0.147],[-0.42,0.176],[-0.458,0.208],[-0.496,0.242],[-0.533,0.275],[-0.57,0.308],[-0.608,0.341],[-0.649,0.371],[-0.677,0.347],[-0.678,0.297],[-0.676,0.247],[-0.674,0.197],[-0.69,0.156],[-0.739,0.165],[-0.787,0.179],[-0.836,0.192],[-0.884,0.204],[-0.934,0.212],[-0.978,0.197],[-0.97,0.148],[-0.947,0.103],[-0.921,0.06],[-0.895,0.018],[-0.867,-0.024],[-0.841,-0.067],[-0.831,-0.112],[-0.879,-0.125],[-0.929,-0.132],[-0.977,-0.142],[-0.99,-0.177],[-0.95,-0.208],[-0.909,-0.235],[-0.867,-0.262],[-0.824,-0.289],[-0.781,-0.314],[-0.738,-0.339],[-0.694,-0.365],[-0.651,-0.39],[-0.608,-0.415],[-0.565,-0.441],[-0.522,-0.467],[-0.501,-0.504],[-0.533,-0.543],[-0.569,-0.577],[-0.605,-0.612],[-0.636,-0.651],[-0.597,-0.668],[-0.548,-0.662],[-0.498,-0.653],[-0.449,-0.645],[-0.399,-0.637],[-0.35,-0.63],[-0.299,-0.624],[-0.25,-0.619],[-0.2,-0.615],[-0.15,-0.612],[-0.1,-0.61],[-0.056,-0.615],[-0.056,-0.665],[-0.056,-0.715],[-0.056,-0.765],[-0.056,-0.815],[-0.056,-0.865],[-0.056,-0.915],[-0.052,-0.965],[-0.016,-0.998],[0.032,-0.99],[0.055,-0.948],[0.056,-0.897],[0.056,-0.847],[0.056,-0.797],[0.056,-0.747],[0.056,-0.697],[0.056,-0.647],[0.067,-0.609],[0.118,-0.611],[0.168,-0.613],[0.217,-0.617],[0.267,-0.621],[0.318,-0.627],[0.367,-0.633],[0.417,-0.64],[0.467,-0.648],[0.516,-0.656],[0.565,-0.664],[0.615,-0.668],[0.627,-0.636],[0.592,-0.6],[0.556,-0.565],[0.52,-0.53],[0.497,-0.487],[0.537,-0.458],[0.581,-0.432],[0.623,-0.407],[0.666,-0.381],[0.71,-0.356],[0.753,-0.331],[0.796,-0.305],[0.839,-0.279],[0.882,-0.253],[0.924,-0.225],[0.965,-0.197]] }
+    ],
+    rose: [
+      { c:[62,114,29], p:[[0.073,-0.409],[0.064,-0.385],[0.114,-0.377],[0.162,-0.365],[0.21,-0.349],[0.255,-0.329],[0.299,-0.306],[0.342,-0.278],[0.381,-0.247],[0.418,-0.213],[0.45,-0.176],[0.479,-0.136],[0.503,-0.092],[0.521,-0.045],[0.53,0.003],[0.53,0.054],[0.506,0.076],[0.466,0.047],[0.422,0.022],[0.377,0.001],[0.33,-0.017],[0.282,-0.03],[0.234,-0.041],[0.184,-0.05],[0.135,-0.056],[0.084,-0.06],[0.035,-0.062],[-0.015,-0.062],[-0.065,-0.061],[-0.115,-0.058],[-0.164,-0.053],[-0.214,-0.045],[-0.263,-0.035],[-0.311,-0.023],[-0.359,-0.007],[-0.404,0.012],[-0.448,0.036],[-0.49,0.064],[-0.53,0.075],[-0.532,0.025],[-0.527,-0.024],[-0.513,-0.072],[-0.492,-0.117],[-0.465,-0.159],[-0.433,-0.198],[-0.398,-0.234],[-0.359,-0.266],[-0.319,-0.294],[-0.276,-0.319],[-0.231,-0.341],[-0.184,-0.359],[-0.136,-0.373],[-0.087,-0.382],[-0.056,-0.405],[-0.101,-0.408],[-0.15,-0.4],[-0.199,-0.389],[-0.247,-0.376],[-0.295,-0.362],[-0.342,-0.347],[-0.391,-0.333],[-0.439,-0.331],[-0.415,-0.372],[-0.379,-0.407],[-0.341,-0.438],[-0.301,-0.469],[-0.26,-0.498],[-0.218,-0.524],[-0.175,-0.55],[-0.13,-0.573],[-0.085,-0.592],[-0.056,-0.621],[-0.056,-0.671],[-0.056,-0.721],[-0.056,-0.771],[-0.056,-0.821],[-0.056,-0.871],[-0.056,-0.921],[-0.05,-0.97],[-0.011,-0.999],[0.036,-0.987],[0.056,-0.943],[0.056,-0.893],[0.056,-0.843],[0.056,-0.793],[0.056,-0.743],[0.056,-0.693],[0.056,-0.643],[0.064,-0.599],[0.11,-0.582],[0.155,-0.56],[0.199,-0.536],[0.241,-0.51],[0.283,-0.482],[0.323,-0.452],[0.362,-0.421],[0.399,-0.388],[0.433,-0.351],[0.412,-0.328],[0.364,-0.34],[0.316,-0.355],[0.269,-0.37],[0.221,-0.384],[0.172,-0.396],[0.123,-0.405]] },
+      { c:[160,4,30], p:[[0.474,0.592],[0.443,0.63],[0.416,0.673],[0.398,0.72],[0.39,0.769],[0.397,0.819],[0.414,0.866],[0.408,0.91],[0.359,0.918],[0.309,0.916],[0.26,0.904],[0.213,0.885],[0.168,0.864],[0.136,0.876],[0.111,0.919],[0.08,0.959],[0.041,0.989],[-0.007,1],[-0.054,0.982],[-0.09,0.948],[-0.119,0.907],[-0.142,0.863],[-0.162,0.816],[-0.178,0.769],[-0.191,0.72],[-0.201,0.671],[-0.208,0.622],[-0.213,0.571],[-0.226,0.525],[-0.253,0.483],[-0.276,0.438],[-0.295,0.392],[-0.309,0.344],[-0.317,0.294],[-0.318,0.244],[-0.316,0.194],[-0.311,0.145],[-0.304,0.095],[-0.293,0.046],[-0.277,-0.002],[-0.257,-0.048],[-0.231,-0.091],[-0.2,-0.13],[-0.162,-0.163],[-0.12,-0.19],[-0.073,-0.209],[-0.024,-0.22],[0.025,-0.225],[0.075,-0.225],[0.125,-0.22],[0.174,-0.211],[0.223,-0.198],[0.27,-0.182],[0.316,-0.161],[0.36,-0.137],[0.402,-0.109],[0.441,-0.077],[0.477,-0.042],[0.509,-0.004],[0.538,0.037],[0.562,0.081],[0.581,0.127],[0.595,0.174],[0.604,0.223],[0.606,0.273],[0.603,0.324],[0.593,0.373],[0.578,0.422],[0.558,0.468],[0.534,0.511],[0.505,0.553]] },
+      { c:[190,25,49], p:[[0.318,0.265],[0.317,0.216],[0.314,0.165],[0.307,0.116],[0.298,0.068],[0.285,0.019],[0.267,-0.027],[0.244,-0.072],[0.216,-0.112],[0.181,-0.148],[0.141,-0.178],[0.097,-0.2],[0.049,-0.215],[0,-0.223],[-0.049,-0.225],[-0.098,-0.223],[-0.148,-0.216],[-0.196,-0.206],[-0.244,-0.191],[-0.29,-0.173],[-0.335,-0.151],[-0.378,-0.125],[-0.418,-0.096],[-0.456,-0.063],[-0.49,-0.027],[-0.521,0.012],[-0.547,0.053],[-0.57,0.098],[-0.587,0.144],[-0.599,0.192],[-0.605,0.241],[-0.606,0.291],[-0.6,0.34],[-0.589,0.389],[-0.572,0.437],[-0.552,0.48],[-0.526,0.524],[-0.497,0.564],[-0.464,0.602],[-0.434,0.643],[-0.41,0.686],[-0.394,0.733],[-0.391,0.782],[-0.4,0.831],[-0.418,0.877],[-0.397,0.913],[-0.347,0.918],[-0.299,0.915],[-0.251,0.901],[-0.204,0.882],[-0.16,0.86],[-0.117,0.835],[-0.074,0.809],[-0.032,0.781],[0.008,0.751],[0.046,0.72],[0.084,0.687],[0.119,0.654],[0.154,0.617],[0.186,0.579],[0.216,0.54],[0.244,0.499],[0.268,0.456],[0.289,0.41],[0.305,0.363],[0.315,0.314]] }
+    ]
+  };
+
+/* —— emoji 轮廓 → 粒子（枫叶 / 玫瑰） —— */
+function pointInPoly(x, y, poly){
+  var c = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c;
   }
-  // 叶柄（从叶心往下连着）
-  for (var s = 0; s < 170; s++){
-    var u = Math.random();
-    var yS = -0.12 - u * 0.98;
-    addPts(a, (Math.random() - 0.5) * 0.035, yS, (Math.random() - 0.5) * 0.025,
-      Math.random() < 0.5 ? C.maple.orange2 : C.maple.red2, 1.8 + Math.random() * 1.3);
+  return c;
+}
+function buildEmojiShape(shapes, total, thickness, colorFn, edgeBoost){
+  var a = [], items = [], sum = 0, i, k;
+  for (i = 0; i < shapes.length; i++){
+    var pp = shapes[i].p, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (k = 0; k < pp.length; k++){
+      if (pp[k][0] < x0) x0 = pp[k][0]; if (pp[k][0] > x1) x1 = pp[k][0];
+      if (pp[k][1] < y0) y0 = pp[k][1]; if (pp[k][1] > y1) y1 = pp[k][1];
+    }
+    var ar = Math.max(0.0001, (x1 - x0) * (y1 - y0));
+    items.push({ s: shapes[i], x0: x0, y0: y0, w: x1 - x0, h: y1 - y0, area: ar });
+    sum += ar;
+  }
+  // 先勾轮廓
+  for (i = 0; i < items.length; i++){
+    var poly = items[i].s.p;
+    for (var e = 0; e < poly.length; e++){
+      var q0 = poly[e], q1 = poly[(e + 1) % poly.length];
+      for (var q = 0; q < 2; q++){
+        var tt = (q + 0.5) / 2;
+        var ex = q0[0] + (q1[0] - q0[0]) * tt + (Math.random() - 0.5) * 0.014;
+        var ey = q0[1] + (q1[1] - q0[1]) * tt + (Math.random() - 0.5) * 0.014;
+        var ez = (Math.random() * 2 - 1) * thickness * 0.5;
+        var colE = mix(colorFn(items[i].s.c, ex, ey, ez), [255,255,255], edgeBoost);
+        a.push({ x: ex, y: ey, z: ez, c: colE, size: 2.3 + Math.random() * 1.9 });
+      }
+    }
+  }
+  // 再填内部
+  for (i = 0; i < items.length; i++){
+    var it = items[i], n = Math.round(total * it.area / sum), tries = 0;
+    var maxT = n * 60 + 3000;
+    while (n > 0 && tries < maxT){
+      tries++;
+      var x = it.x0 + Math.random() * it.w;
+      var y = it.y0 + Math.random() * it.h;
+      if (!pointInPoly(x, y, it.s.p)) continue;
+      n--;
+      var t = thickness * (0.55 + Math.random() * 0.45);
+      var z = (Math.random() * 2 - 1) * t;
+      var col = colorFn(it.s.c, x, y, z);
+      if (Math.random() < 0.045) col = mix(col, [255,255,255], 0.5);
+      a.push({ x: x, y: y, z: z, c: col, size: 2.0 + Math.random() * 1.9 + (Math.random() < 0.05 ? 2 : 0) });
+    }
   }
   return a;
 }
+function mapleColor(c, x, y, z){
+  var r = Math.sqrt(x * x + y * y);
+  var t = clamp(r / 1.05, 0, 1);
+  var col = mix3([255,246,175], [255,188,72], [255,56,40], t);
+  if (Math.random() < 0.05) col = [255,246,180];
+  return col;
+}
+function roseColor(c, x, y, z){
+  var r = c[0], g = c[1];
+  if (g > 60 && g > r * 0.8) return mix([52,196,98], [130,248,160], Math.random());
+  if (r > 170) return mix([240,62,120], [255,132,178], Math.random());
+  return mix([255,104,158], [255,186,214], Math.random());
+}
+function shapeMaple(){ return buildEmojiShape(POLY.maple, 3000, 0.17, mapleColor, 0.16); }
+function shapeRose(){ return buildEmojiShape(POLY.rose, 3900, 0.20, roseColor, 0.18); }
 
 var BUILDERS = { tree: shapeTree, heart: shapeHeart, rose: shapeRose, house: shapeHouse, maple: shapeMaple };
 
@@ -812,6 +772,14 @@ function frame(ms){
 
   // 平滑缩放
   zoom += (zoomTarget - zoom) * Math.min(1, dt * 10);
+
+  // 自适应画质：卡了就隔点绘制
+  fpsAcc += dt; fpsCnt++;
+  if (fpsAcc >= 1.2){
+    fpsNow = fpsCnt / fpsAcc; fpsAcc = 0; fpsCnt = 0;
+    if (fpsNow < 36 && quality > 0.6){ quality = 0.6; buildSnow(); }
+    else if (fpsNow > 54 && quality < 1){ quality = 1; buildSnow(); }
+  }
 
   // 自动旋转（交互后暂停一会儿）
   if (!dragging && !pinching && now - lastInteract > 1400){
@@ -1041,8 +1009,7 @@ function switchShape(id, silent){
   var m = META[id];
   $('#caption').textContent = m.caption;
   $('#sub').textContent = m.sub;
-  $('#curShapeName').textContent = m.name;
-  document.title = SITE.author + '制作 · ' + m.name + ' · 3D 粒子';
+  document.title = '恶認制作 · ' + m.name + ' · 3D 粒子';
   document.documentElement.style.setProperty('--accent', '#fff');
 
   // tab 高亮
@@ -1158,227 +1125,91 @@ window.addEventListener('keydown', function(e){
 /* ============================================================
  *  音乐
  * ========================================================== */
-var audio = $('#player');
 var TRACKS = [
-  { name:'写不完的温柔', artist:'邓紫棋 · 网易云官方播放器（翻唱版）', netease:3370533227 },
-  { name:'你从未离去 (DJ律动版)', artist:'于佰万 · 网易云官方播放器', netease:3438558713 },
-  { name:'Take Me Hand (DJ版)', artist:'DAISHI DANCE · 原唱', netease:2071452224 },
-  { name:'樱花草 (DJ版)', artist:'陈与默 · 网易云官方播放器', netease:3402363201 },
-  { name:'浪人琵琶 (DJ版)', artist:'DJ铁柱 · 网易云官方播放器', netease:3460551451 }
+  { name:'写不完的温柔', artist:'邓紫棋 · 哔哩哔哩官方播放器',
+    kind:'bili', embed:'https://player.bilibili.com/player.html?bvid=BV1YpduB9EiF&autoplay=1&danmaku=0&high_quality=1' },
+  { name:'你从未离去 (DJ律动版)', artist:'于佰万 · 网易云官方播放器',
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3438558713' },
+  { name:'Take Me Hand (DJ版)', artist:'DAISHI DANCE · 网易云官方播放器',
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=2071452224' },
+  { name:'樱花草 (DJ版)', artist:'陈与默 · 网易云官方播放器',
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3402363201' },
+  { name:'浪人琵琶 (DJ版)', artist:'DJ铁柱 · 网易云官方播放器',
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3460551451' }
 ];
-var NP_BASE = 'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=';
-var curTrack = -1;
-var synthOn = false;
-
-function findTrack(name){
-  for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].name === name) return i;
-  return -1;
-}
+var curTrack = -1, npStarted = false, autoTried = false;
 
 function renderTracks(){
   var list = $('#trackList');
   var html = '';
   for (var i = 0; i < TRACKS.length; i++){
     var tr = TRACKS[i];
-    var isPlaying = (i === curTrack && (tr.netease ? miniPlaying : !audio.paused));
-    var playing = isPlaying ? ' playing' : '';
-    var sub = tr.netease ? (tr.artist || '网易云官方播放器') : (tr.src === 'SYNTH' ? 'Jingle Bells · 网页合成' : (tr.src ? '本地音乐' : '暂无音源'));
-    html += '<div class="track' + playing + '" data-i="' + i + '">' +
+    var playing = (i === curTrack && npStarted);
+    html += '<div class="track' + (playing ? ' playing' : '') + '" data-i="' + i + '">' +
       '<div class="no">' + (i + 1) + '</div>' +
-      '<div class="nm"><b>' + esc(tr.name) + '</b><i>' + esc(sub) + '</i></div>' +
-      '<div class="pl">' + (isPlaying ? '❚❚' : '▶') + '</div></div>';
+      '<div class="nm"><b>' + esc(tr.name) + '</b><i>' + esc(tr.artist || '官方播放器') + '</i></div>' +
+      '<div class="pl">' + (playing ? '❚❚' : '▶') + '</div></div>';
   }
   list.innerHTML = html;
 }
 function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-var miniPlaying = false;
-function openMiniPlayer(url){
-  var f = $('#npFrame');
-  f.src = url;
-  document.body.classList.add('player-open');
+function playTrack(i){
+  if (i < 0 || i >= TRACKS.length) return;
+  var tr = TRACKS[i];
+  curTrack = i;
+  $('#npFrame').src = tr.embed;
+  var big = tr.kind === 'bili';
+  $('#npFrame').style.height = big ? '116px' : '66px';
+  $('#miniplayer').style.height = big ? '126px' : '76px';
+  document.body.classList.toggle('player-big', big);
   $('#miniplayer').classList.add('show');
-  miniPlaying = true;
+  document.body.classList.add('player-open');
   $('#btnMusic').classList.add('on');
+  npStarted = true;
+  renderTracks();
 }
 function closeMiniPlayer(){
-  var f = $('#npFrame');
-  f.src = 'about:blank';
+  try { $('#npFrame').src = 'about:blank'; } catch (err){}
   document.body.classList.remove('player-open');
+  document.body.classList.remove('player-big');
   $('#miniplayer').classList.remove('show');
-  miniPlaying = false;
   $('#btnMusic').classList.remove('on');
+  npStarted = false; curTrack = -1;
   renderTracks();
 }
 $('#npClose').addEventListener('click', function(){ closeMiniPlayer(); toast('音乐已停止'); });
 $('#npFrame').addEventListener('load', function(){ renderTracks(); });
 
-function playTrack(i){
-  if (i < 0 || i >= TRACKS.length) return;
-  var tr = TRACKS[i];
-  if (tr.netease){
-    stopSynth();
-    stopAudio();
-    curTrack = i;
-    openMiniPlayer(NP_BASE + tr.netease);
-    closeMusic();
-    toast('已载入网易云官方播放器 · 点播放器上的 ▶ 开始');
-    setTimeout(renderTracks, 800);
-    return;
-  }
-  if (tr.src === 'SYNTH'){
-    stopAudio();
-    startSynth();
-    curTrack = i;
-    $('#btnMusic').classList.add('on');
-    toast('内置铃声：Jingle Bells');
-    renderTracks();
-    return;
-  }
-  if (!tr.src){
-    toast('《' + tr.name + '》暂无音源：见面板底部说明');
-    return;
-  }
-  stopSynth();
-  audio.src = tr.src;
-  curTrack = i;
-  audio.play().then(function(){
-    $('#btnMusic').classList.add('on');
-    renderTracks();
-  }).catch(function(){ toast('播放失败：可能是音源被平台限制了'); });
-}
-
-function stopAllMusic(){ closeMiniPlayer(); stopSynth(); stopAudio(); }
-function stopAudio(){
-  try { audio.pause(); } catch (err){}
-  audio.removeAttribute('src');
-  try { audio.load(); } catch (err){}
-}
-audio.addEventListener('ended', function(){
-  if (curTrack >= 0){
-    var n = curTrack + 1;
-    if (n >= TRACKS.length) n = 0;
-    if (TRACKS[n].src) playTrack(n);
-  }
-});
-audio.addEventListener('play', function(){ $('#btnMusic').classList.add('on'); renderTracks(); });
-audio.addEventListener('pause', function(){ renderTracks(); });
-
 $('#trackList').addEventListener('click', function(e){
-  var row = e.target.closest ? e.target.closest('.track') : null;
+  var row = e.target && e.target.closest ? e.target.closest('.track') : null;
   if (!row) return;
   var i = parseInt(row.getAttribute('data-i'), 10);
-  if (i === curTrack && !audio.paused && !synthOn){ audio.pause(); return; }
+  if (i === curTrack && npStarted){ closeMiniPlayer(); return; }
   playTrack(i);
 });
 
-$('#btnLocalMusic').addEventListener('click', function(){ $('#fileMusic').click(); });
-$('#fileMusic').addEventListener('change', function(){
-  var files = this.files;
-  if (!files || !files.length) return;
-  for (var i = 0; i < files.length; i++){
-    var f = files[i];
-    TRACKS.push({ name: f.name.replace(/\.[^.]+$/, ''), artist: '本地音乐', src: URL.createObjectURL(f) });
-  }
-  renderTracks();
-  toast('已加入 ' + files.length + ' 首本地音乐');
-  this.value = '';
-});
-$('#btnSynth').addEventListener('click', function(){
-  var idx = findTrack('内置铃声');
-  if (idx < 0){
-    TRACKS.push({ name: '内置铃声', artist: 'Jingle Bells · 网页合成', src: 'SYNTH' });
-    idx = TRACKS.length - 1;
-    renderTracks();
-  }
-  playTrack(idx);
-});
-
-/* —— WebAudio 合成铃儿响叮当 —— */
-var actx = null, master = null, musicTimer = null, synthGain = 0.16;
-var NOTE = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88, C5:523.25 };
-var MELODY = [
-  ['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],
-  ['E4',1],['G4',1],['C4',1.5],['D4',0.5],['E4',4],
-  ['F4',1],['F4',1],['F4',1.5],['F4',0.5],['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
-  ['E4',1],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2]
-];
-var beat = 0.30;
-
-function ensureAudio(){
-  if (actx) return true;
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return false;
-  actx = new AC();
-  master = actx.createGain();
-  master.gain.value = 0;
-  master.connect(actx.destination);
-  return true;
-}
-function bell(freq, when, dur, vol){
-  var t = when;
-  var g = actx.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.9);
-  g.connect(master);
-  var o1 = actx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
-  var o2 = actx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2.005;
-  var g2 = actx.createGain(); g2.gain.value = 0.28;
-  o1.connect(g); o2.connect(g2); g2.connect(g);
-  o1.start(t); o2.start(t); o1.stop(t + dur * 2.1); o2.stop(t + dur * 2.1);
-}
-function synthLoop(){
-  if (!actx || !synthOn) return;
-  var t = actx.currentTime + 0.08, total = 0;
-  for (var i = 0; i < MELODY.length; i++){
-    var d = MELODY[i][1] * beat;
-    bell(NOTE[MELODY[i][0]], t + total, Math.min(d, 0.42), 0.16);
-    total += d;
-  }
-  musicTimer = setTimeout(synthLoop, (total + 0.9) * 1000);
-}
-function startSynth(){
-  if (!ensureAudio()){ toast('这台设备不支持网页音频'); return; }
-  actx.resume && actx.resume();
-  synthOn = true;
-  master.gain.cancelScheduledValues(actx.currentTime);
-  master.gain.setValueAtTime(0.0001, actx.currentTime);
-  master.gain.exponentialRampToValueAtTime(synthGain, actx.currentTime + 1.0);
-  if (musicTimer) clearTimeout(musicTimer);
-  synthLoop();
-}
-function stopSynth(){
-  synthOn = false;
-  if (musicTimer){ clearTimeout(musicTimer); musicTimer = null; }
-  if (actx && master){
-    master.gain.cancelScheduledValues(actx.currentTime);
-    master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), actx.currentTime);
-    master.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.35);
-  }
-  $('#btnMusic').classList.remove('on');
+/* 进入网页自动放歌（浏览器限制时，点播放器上的 ▶ 即可）*/
+function tryAutoPlay(){
+  if (npStarted || autoTried) return;
+  autoTried = true;
+  playTrack(0);
+  setTimeout(function(){
+    if (!document.hidden) toast('已自动加载音乐 · 没声音就点底部播放器 ▶');
+  }, 1200);
 }
 
 /* ============================================================
  *  分享
  * ========================================================== */
-function siteBase(){
-  if (SITE.useDomain) return SITE.url.replace(/\/+$/, '') + '/';
-  if (SITE.fallback) return SITE.fallback;
-  return location.origin + location.pathname;
-}
 function currentLink(){
-  var base = siteBase();
-  var sep = base.indexOf('?') >= 0 ? '&' : '?';
-  var q = 'shape=' + cur;
-  if (person && person !== '朋友') q += '&to=' + encodeURIComponent(person);
-  return base + sep + q;
+  return SHARE.short;
 }
 function shareText(){
-  var link = currentLink();
   var m = META[cur];
-  return '🎁 送你' + m.share + '，复制到手机浏览器打开：\n' + link +
-         '\n（打不开就把链接复制到浏览器 · 口令：' + SITE.display + '）';
+  var who = (person && person !== '朋友') ? person + '，' : '';
+  return who + '🎁 送你' + m.share + '，复制到手机浏览器打开：\n' + SHARE.short +
+         '\n（打不开就把链接复制到浏览器）';
 }
 
 var toastTimer = null;
@@ -1412,13 +1243,7 @@ function legacyCopy(text){
 
 var shareSheet = $('#shareSheet'), musicSheet = $('#musicSheet');
 function openShare(){
-  $('#nameInput').value = person === '朋友' ? '' : person;
   $('#linkOut').value = currentLink();
-  $('#curShapeName').textContent = META[cur].name;
-  var host = location.hostname;
-  var local = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' ||
-              /^192\.168\./.test(host) || /^10\./.test(host);
-  $('#siteWarn').classList.toggle('show', local);
   closeMusic();
   shareSheet.classList.add('open');
 }
@@ -1436,11 +1261,7 @@ document.addEventListener('pointerdown', function(e){
   if (musicSheet.classList.contains('open') && !musicSheet.contains(e.target) && e.target !== $('#btnMusic')) closeMusic();
 }, { passive:true });
 
-$('#nameInput').addEventListener('input', function(){
-  person = (this.value || '').trim().slice(0, 12) || '朋友';
-  $('#who').textContent = person === '朋友' ? '朋友' : person;
-  $('#linkOut').value = currentLink();
-});
+
 
 $('#btnCopyLink').addEventListener('click', function(){
   copyText(currentLink(), function(ok){
@@ -1523,12 +1344,12 @@ function boot(){
   var m = META[cur];
   $('#caption').textContent = m.caption;
   $('#sub').textContent = m.sub;
-  $('#curShapeName').textContent = m.name;
-  document.title = SITE.author + '制作 · ' + m.name + ' · 3D 粒子';
+  document.title = '恶認制作 · ' + m.name + ' · 3D 粒子';
 
   layout();
   renderTracks();
   requestAnimationFrame(frame);
+  if (!params.has('nomusic')) setTimeout(tryAutoPlay, 900);
   if (params.has('track')) setTimeout(function(){ playTrack(parseInt(params.get('track'), 10) || 0); }, 400);
   setTimeout(function(){ $('#title').classList.add('in'); }, 700);
   setTimeout(function(){ $('#hint').classList.add('gone'); }, 6500);
