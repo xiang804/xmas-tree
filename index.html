@@ -266,7 +266,8 @@ var SITE = {
   url: 'https://xn--5buw05g.cn',      // 恶認.cn 的 punycode（域名开通后把 useDomain 改为 true）
   display: '恶認.cn',
   author: '恶認',
-  useDomain: false                    // 域名还没买/没解析时用当前部署地址分享
+  fallback: 'https://xiang804.github.io/xmas-tree/',   // 域名没开通前的临时公网地址
+  useDomain: false                    // 域名买好并解析后改成 true
 };
 
 /* ============================================================
@@ -1362,8 +1363,9 @@ function stopSynth(){
  *  分享
  * ========================================================== */
 function siteBase(){
-  if (SITE.useDomain === false) return location.origin + location.pathname;
-  return SITE.url.replace(/\/+$/, '') + '/';
+  if (SITE.useDomain) return SITE.url.replace(/\/+$/, '') + '/';
+  if (SITE.fallback) return SITE.fallback;
+  return location.origin + location.pathname;
 }
 function currentLink(){
   var base = siteBase();
