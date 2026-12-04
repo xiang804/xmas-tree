@@ -1418,7 +1418,7 @@ function openShare(){
   var host = location.hostname;
   var local = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' ||
               /^192\.168\./.test(host) || /^10\./.test(host);
-  $('#siteWarn').classList.toggle('show', local || !SITE.useDomain);
+  $('#siteWarn').classList.toggle('show', local);
   closeMusic();
   shareSheet.classList.add('open');
 }
