@@ -78,10 +78,11 @@
     color:#dfeaff;text-shadow:0 0 22px rgba(120,175,255,.5),0 0 46px rgba(70,120,255,.25);
     font-family:Georgia,"Times New Roman","Songti SC","Noto Serif SC",serif;word-break:keep-all;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 22px}
-  h1{margin:0 0 7px;font-size:clamp(20px,6.4vw,31px);font-weight:400;letter-spacing:.18em;text-indent:.18em;
-    font-family:Georgia,"Times New Roman","Songti SC","Noto Serif SC",serif;color:#f4f8ff;
-    text-shadow:0 0 20px rgba(150,195,255,.5)}
-  .sub{margin:0;font-size:11px;letter-spacing:.3em;text-indent:.3em;color:var(--dim)}
+  h1{margin:14px auto 0;max-width:88vw;font-size:clamp(12.5px,3.7vw,16.5px);font-weight:400;line-height:1.95;
+    letter-spacing:.06em;color:#e9f1ff;white-space:normal;text-indent:0;
+    font-family:Georgia,"Songti SC","Noto Serif SC","PingFang SC",serif;
+    text-shadow:0 0 16px rgba(150,195,255,.35)}
+  .sub{display:none}
 
   /* ---------- 底部按钮 ---------- */
   .bar{position:fixed;left:0;right:0;bottom:calc(20px + var(--safe-b));z-index:8;
@@ -214,7 +215,7 @@
 <section class="sheet" id="musicSheet" role="dialog" aria-label="背景音乐">
   <div class="grab"></div>
   <h2>背景音乐 🎵</h2>
-  <p class="desc" id="musicDesc">默认播放《浪人琵琶》DJ · 还有《写不完的温柔》邓紫棋 ·《你从未离去》DJ ·《Take Me Hand》DJ ·《樱花草》</p>
+  <p class="desc" id="musicDesc">默认自动播放《酸奶怎么放（梦回2018）》· 还有《浪人琵琶》DJ、《写不完的温柔》邓紫棋、《你从未离去》DJ、《Take Me Hand》DJ、《樱花草》</p>
   <div id="trackList"></div>
   <p class="tip" id="musicTip">点歌名 → 底部弹出<b>官方播放器</b>播放（版权合规、免登录）。进入网页会自动尝试播放第一首；浏览器限制自动播放时，点播放器上的 <b>▶</b> 即可。关掉面板也能继续听。</p>
   <button class="close" id="btnMusicClose">收起</button>
@@ -336,19 +337,19 @@ function spriteFor(c0){
  *  造型元数据
  * ========================================================== */
 var META = {
-  tree:  { name:'圣诞树', icon:'🎄', caption:'Merry Christmas', sub:'2026 · 愿你的冬天一直有光',
+  tree:  { name:'圣诞树', icon:'🎄', caption:'别人的圣诞是欢喜，我的圣诞是安静怀念', sub:'',
            bg:['rgba(8,24,32,1)','rgba(4,12,22,1)','rgba(2,6,12,1)','rgba(1,2,6,1)'], share:'一棵电子圣诞树（星空粒子版）',
            accent:[80,220,130], cam:[0.6,0.16], boost:1.05 },
-  heart: { name:'爱心', icon:'💗', caption:'Love You', sub:'把我的心，放进你的星空',
+  heart: { name:'爱心', icon:'💗', caption:'后来爱心还会画，只是不再为谁心动', sub:'',
            bg:['rgba(52,16,30,1)','rgba(26,8,18,1)','rgba(9,3,9,1)','rgba(2,1,4,1)'], share:'一颗星空粒子做的爱心',
            accent:[255,90,155], cam:[0.02,0.05], boost:1.22, spin:0.06 },
-  rose:  { name:'玫瑰', icon:'🌹', caption:'For You', sub:'玫瑰只送你一朵',
+  rose:  { name:'玫瑰', icon:'🌹', caption:'玫瑰依旧好看，只是再也不是为我而开', sub:'',
            bg:['rgba(50,18,34,1)','rgba(24,8,18,1)','rgba(8,3,8,1)','rgba(2,1,4,1)'], share:'一朵星空粒子做的玫瑰',
-           accent:[255,110,170], cam:[0.30,0.34], boost:1.18, spin:0.06 },
-  house: { name:'温馨小屋', icon:'🏠', caption:'Our Home', sub:'想和你有一个温馨的小屋',
+           accent:[255,110,170], cam:[0.02,0.16], boost:1.22, spin:0.05 },
+  house: { name:'温馨小屋', icon:'🏠', caption:'暖光温馨小屋，屋内灯火柔和，窗外夜色沉沉，空无一人，安静冷清，热闹是灯光的，孤单是自己的，故事感，暗调写实，情绪向。', sub:'',
            bg:['rgba(46,36,18,1)','rgba(22,17,9,1)','rgba(8,6,3,1)','rgba(2,2,1,1)'], share:'一间星空粒子做的温馨小屋',
            accent:[255,205,120], cam:[0.30,0.10], boost:1.45 },
-  maple: { name:'枫叶', icon:'🍁', caption:'Autumn', sub:'枫叶红的时候最想你',
+  maple: { name:'枫叶', icon:'🍁', caption:'枫叶年年都会红，只是再也没有和我一起看的人', sub:'',
            bg:['rgba(48,25,12,1)','rgba(23,12,6,1)','rgba(8,4,2,1)','rgba(2,1,1,1)'], share:'一片星空粒子做的枫叶' }
 };
 var ORDER = ['tree', 'heart', 'rose', 'house', 'maple'];
@@ -668,8 +669,90 @@ function roseColor(c, x, y, z){
 }
 function shapeMaple(){ return buildEmojiShape(POLY.maple, 6400, 0.17, mapleColor, 0.26, 0.10); }
 function shapeRose(){
-  var a = buildEmojiShape(POLY.rose, 6200, 0.12, roseColor, 0.30, 0.42);
-  for (var i = 0; i < a.length; i++) a[i].size *= 0.7;
+  var a = [];
+  var P = C.rose, TAU = Math.PI * 2;
+
+  function petal(phi, baseR, baseY, len, tilt, halfW, curl, cup, c1, c2){
+    for (var i = 0; i < 210; i++){
+      var s2 = Math.random(), w = Math.random() * 2 - 1;
+      var hw = halfW * Math.sin(Math.PI * Math.pow(s2, 0.85)) * 1.05;
+      var ang = phi + w * hw;
+      var r = baseR + s2 * len * Math.cos(tilt) - Math.abs(w) * 0.02;
+      var y = baseY + s2 * len * Math.sin(tilt) - s2 * s2 * curl + (w * w) * cup * (0.35 + 0.65 * s2);
+      var col = mix(c1, c2, clamp(0.15 + Math.random() * 0.55, 0, 1));
+      if (s2 > 0.82) col = mix(col, P.p4, 0.25);
+      addPts(a, Math.cos(ang) * r, y, Math.sin(ang) * r, col, 2.2 + Math.random() * 2.0);
+    }
+    var eN = 30;
+    for (var e = 0; e < eN; e++){
+      var es = e / eN;
+      var ehw = halfW * Math.sin(Math.PI * Math.pow(es, 0.85)) * 1.05;
+      for (var side = -1; side <= 1; side += 2){
+        var ea = phi + side * ehw;
+        var er = baseR + es * len * Math.cos(tilt);
+        var ey = baseY + es * len * Math.sin(tilt) - es * es * curl + cup * (0.35 + 0.65 * es);
+        addPts(a, Math.cos(ea) * er, ey, Math.sin(ea) * er,
+          mix(mix(c1, c2, 0.4), [255,255,255], 0.22), 2.7 + Math.random() * 1.7);
+      }
+    }
+  }
+
+  // 茎
+  for (var i2 = 0; i2 < 380; i2++){
+    var u2 = Math.random();
+    var y2 = -1.75 + u2 * 1.72;
+    var bx = 0.10 * Math.sin(u2 * 2.2), bz = 0.06 * Math.cos(u2 * 2.8);
+    var ang0 = Math.random() * TAU, rr0 = 0.05 + Math.random() * 0.03;
+    addPts(a, bx + Math.cos(ang0) * rr0, y2, bz + Math.sin(ang0) * rr0,
+      mix(P.stem, P.l1, Math.random()), 2.1 + Math.random() * 1.6);
+  }
+  // 叶子
+  function leaf(angle, y0, len, lift){
+    var ca = Math.cos(angle), sa = Math.sin(angle);
+    for (var k = 0; k < 380; k++){
+      var u3 = Math.random(), v3 = Math.random() * 2 - 1;
+      var hw3 = 0.34 * Math.sin(Math.PI * clamp(u3, 0.02, 0.98));
+      var along = u3 * len, side3 = v3 * hw3 * len;
+      var x3 = ca * along - sa * side3, z3 = sa * along + ca * side3;
+      var yy3 = y0 + u3 * len * lift + Math.abs(v3) * 0.05 + u3 * u3 * 0.05;
+      var col3 = mix(P.l1, P.l2, 0.25 + Math.random() * 0.6);
+      if (Math.abs(v3) < 0.05) col3 = P.l2;
+      addPts(a, x3, yy3, z3, col3, 2.0 + Math.random() * 1.7);
+    }
+  }
+  leaf(2.55, -1.15, 0.72, 0.42);
+  leaf(-0.75, -0.65, 0.62, 0.52);
+  leaf(1.55, -0.30, 0.46, 0.62);
+
+  // 花萼
+  for (var sp = 0; sp < 100; sp++){
+    var sa2 = Math.random() * TAU, sr = 0.14 + Math.random() * 0.22, sy = 0.02 + Math.random() * 0.12;
+    addPts(a, Math.cos(sa2) * sr, sy, Math.sin(sa2) * sr,
+      Math.random() < 0.6 ? P.l1 : P.l2, 2.0 + Math.random() * 1.5);
+  }
+
+  // 花瓣：4 层，外→内层层包裹
+  var RINGS = [
+    { n:8, baseR:0.20, baseY:0.10, len:1.10, tilt:-0.10, hw:0.62, curl:0.26, cup:0.22, c1:P.p3, c2:P.p4 },
+    { n:7, baseR:0.15, baseY:0.26, len:0.92, tilt:0.38,  hw:0.62, curl:0.22, cup:0.20, c1:P.p2, c2:P.p3 },
+    { n:6, baseR:0.11, baseY:0.46, len:0.72, tilt:0.80,  hw:0.60, curl:0.16, cup:0.16, c1:P.p2, c2:P.p3 },
+    { n:5, baseR:0.08, baseY:0.66, len:0.52, tilt:1.15,  hw:0.56, curl:0.12, cup:0.12, c1:P.p1, c2:P.p2 }
+  ];
+  for (var R = 0; R < RINGS.length; R++){
+    var g = RINGS[R];
+    for (var pn = 0; pn < g.n; pn++){
+      petal(pn / g.n * TAU + R * 0.55, g.baseR, g.baseY, g.len, g.tilt, g.hw, g.curl, g.cup, g.c1, g.c2);
+    }
+  }
+
+  // 花心螺旋
+  for (var c = 0; c < 300; c++){
+    var uc = Math.random(), th = uc * TAU * 2.6 + 0.4;
+    var rad = 0.03 + 0.09 * (1 - uc);
+    var yc = 1.02 + uc * 0.10;
+    addPts(a, Math.cos(th) * rad, yc, Math.sin(th) * rad,
+      mix(P.p1, P.p2, Math.random() * 0.7), 2.4 + Math.random() * 2.2);
+  }
   return a;
 }
 
@@ -1166,6 +1249,8 @@ window.addEventListener('keydown', function(e){
  *  音乐
  * ========================================================== */
 var TRACKS = [
+  { name:'酸奶怎么放（梦回2018）', artist:'雷米克斯 Remix · 网易云官方播放器',
+    embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3468788772' },
   { name:'浪人琵琶 (DJ版)', artist:'DJ铁柱 · 网易云官方播放器',
     embed:'https://music.163.com/outchain/player?type=2&auto=1&height=66&id=3460551451' },
   { name:'写不完的温柔', artist:'邓紫棋 · 哔哩哔哩官方播放器',
